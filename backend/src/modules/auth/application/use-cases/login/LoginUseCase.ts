@@ -48,11 +48,11 @@ export class LoginUseCase {
 
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenService.generateAccessToken({
-        userId: user.Id,
+        sub: user.Id,
         email: user.Email.value,
       }),
       this.tokenService.generateRefreshToken({
-        userId: user.Id,
+        sub: user.Id,
         email: user.Email.value,
       }),
     ]);

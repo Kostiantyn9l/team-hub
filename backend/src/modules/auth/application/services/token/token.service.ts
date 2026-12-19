@@ -1,11 +1,11 @@
-import { TokenPayload } from '../../types/token-payload';
+import { JwtPayload } from '../../types/jwt-payload';
 
 export interface ITokenService {
-  generateAccessToken(payload: TokenPayload): Promise<string>;
+  generateAccessToken(payload: JwtPayload): Promise<string>;
 
-  generateRefreshToken(payload: TokenPayload): Promise<string>;
+  generateRefreshToken(payload: JwtPayload): Promise<string>;
 
-  verifyAccessToken(accessToken: string): Promise<TokenPayload>;
+  verifyAccessToken(accessToken: string): Promise<JwtPayload>;
 
-  verifyRefreshToken(refreshToken: string): Promise<TokenPayload>;
+  verifyRefreshToken(refreshToken: string): Promise<JwtPayload>;
 }

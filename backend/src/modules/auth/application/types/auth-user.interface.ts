@@ -1,4 +1,4 @@
-export interface TokenPayload {
+export interface AuthUser {
   userId: string;
   email: string;
 }

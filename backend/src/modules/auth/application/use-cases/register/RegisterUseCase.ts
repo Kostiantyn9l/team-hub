@@ -35,12 +35,12 @@ export class RegisterUseCase {
 
     const [accessToken, refreshToken] = await Promise.all([
       this.tokenService.generateAccessToken({
-        userId: user.id,
+        sub: user.id,
         email: user.email,
       }),
 
       this.tokenService.generateRefreshToken({
-        userId: user.id,
+        sub: user.id,
         email: user.email,
       }),
     ]);
