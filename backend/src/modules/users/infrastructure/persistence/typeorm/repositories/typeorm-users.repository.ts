@@ -8,6 +8,9 @@ import { User as OrmUser } from '../entities/user.orm-entity';
 import { Email } from '@/modules/users/domain/value-objects/email.vo';
 import { UserMapper } from '../../../mappers/user.mapper';
 
+import { ConflictError } from '@/shared/errors/error-categories';
+import { isEmailUniqueViolation } from '../../../helpers/is-email-unique-violation';
+
 @Injectable()
 export class TypeOrmUserRepository implements IUserRepository {
   constructor(
@@ -17,7 +20,19 @@ export class TypeOrmUserRepository implements IUserRepository {
 
   async save(user: User): Promise<void> {
     const ormUser = UserMapper.toOrm(user);
-    await this.ormRepository.save(ormUser);
+
+    try {
+      await this.ormRepository.save(ormUser);
+    } catch (error) {
+      if (isEmailUniqueViolation(error)) {
+        throw new ConflictError(
+          'USER_ALREADY_EXISTS',
+          'This user is already exists',
+        );
+      }
+
+      throw error;
+    }
   }
 
   async findById(id: string): Promise<User | null> {
