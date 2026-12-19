@@ -17,6 +17,7 @@ export default new DataSource({
   password: process.env.POSTGRES_PASSWORD,
   database: process.env.POSTGRES_DB,
 
+  uuidExtension: 'pgcrypto',
   synchronize: false,
   logging: false,
 
