@@ -13,12 +13,14 @@ import { LoginUseCase } from '../../application/use-cases/login/LoginUseCase';
 
 import { CreateUserDto } from '@/modules/users/application/dto/create-user/create-user.dto';
 import { LoginDto } from '../../application/dto/login/login.dto';
+import { ConfigService } from '@nestjs/config';
 
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly registerUseCase: RegisterUseCase,
     private readonly loginUseCase: LoginUseCase,
+    private readonly configService: ConfigService,
   ) {}
 
   @Post('register')
@@ -30,7 +32,8 @@ export class AuthController {
 
     res.cookie('refreshToken', result.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure:
+        this.configService.getOrThrow<string>('NODE_ENV') === 'production',
       sameSite: 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000,
       path: '/auth/refresh',
@@ -52,7 +55,8 @@ export class AuthController {
 
     res.cookie('refreshToken', result.refreshToken, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure:
+        this.configService.getOrThrow<string>('NODE_ENV') === 'production',
       sameSite: 'lax',
       maxAge: 30 * 24 * 60 * 60 * 1000,
       path: '/auth/refresh',
