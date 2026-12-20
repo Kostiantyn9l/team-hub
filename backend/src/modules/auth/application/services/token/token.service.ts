@@ -1,4 +1,4 @@
-import { JwtPayload } from '../../types/jwt-payload';
+import { JwtPayload } from '../../../../../shared/types/jwt-payload';
 
 export interface ITokenService {
   generateAccessToken(payload: JwtPayload): Promise<string>;
