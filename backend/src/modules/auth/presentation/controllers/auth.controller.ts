@@ -6,6 +6,7 @@ import {
   Post,
   Res,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Response } from 'express';
 
 import { RegisterUseCase } from '../../application/use-cases/register/RegisterUseCase';
@@ -13,7 +14,8 @@ import { LoginUseCase } from '../../application/use-cases/login/LoginUseCase';
 
 import { CreateUserDto } from '@/modules/users/application/dto/create-user/create-user.dto';
 import { LoginDto } from '../../application/dto/login/login.dto';
-import { ConfigService } from '@nestjs/config';
+
+import { setRefreshCookie } from '../../infrastructure/helpers/auth-cookie.helper';
 
 @Controller('auth')
 export class AuthController {
@@ -30,14 +32,7 @@ export class AuthController {
   ) {
     const result = await this.registerUseCase.execute(dto);
 
-    res.cookie('refreshToken', result.refreshToken, {
-      httpOnly: true,
-      secure:
-        this.configService.getOrThrow<string>('NODE_ENV') === 'production',
-      sameSite: 'lax',
-      maxAge: 30 * 24 * 60 * 60 * 1000,
-      path: '/auth/refresh',
-    });
+    setRefreshCookie(res, result.refreshToken, this.configService);
 
     return {
       user: result.user,
@@ -53,14 +48,7 @@ export class AuthController {
   ) {
     const result = await this.loginUseCase.execute(dto);
 
-    res.cookie('refreshToken', result.refreshToken, {
-      httpOnly: true,
-      secure:
-        this.configService.getOrThrow<string>('NODE_ENV') === 'production',
-      sameSite: 'lax',
-      maxAge: 30 * 24 * 60 * 60 * 1000,
-      path: '/auth/refresh',
-    });
+    setRefreshCookie(res, result.refreshToken, this.configService);
 
     return {
       user: result.user,
